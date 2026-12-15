@@ -7,12 +7,22 @@ type Project = {
   id: string
 }
 
-type WorkExperience = {
-  company: string
+type Role = {
   title: string
   start: string
   end: string
+}
+
+type WorkExperience = {
+  company: string
+  // Latest role first. More than one role shows a promotion.
+  roles: Role[]
+  start: string
+  end: string
   link: string
+  description: string
+  highlights: string[]
+  tags: string[]
   id: string
 }
 
@@ -61,18 +71,54 @@ export const PROJECTS: Project[] = [
 export const WORK_EXPERIENCE: WorkExperience[] = [
   {
     company: 'kinlife.ai',
-    title: 'Senior Software Engineer',
+    roles: [{ title: 'Software Engineer', start: '2025', end: 'Present' }],
     start: '2025',
     end: 'Present',
     link: 'https://kinlife.ai',
+    description:
+      'I own product engineering end to end: the web dashboard, the native Android and iOS apps, and the Node/TypeScript APIs behind all three, including auth, sessions and subscriptions. I work directly with the CEO and product lead on scope and priorities, and make the architecture and tooling calls.',
+    highlights: [
+      'Built the subscription and entitlement system on App Store Server Notifications. Access stays correct through renewals, cancellations, refunds and billing retries, with idempotent handling of duplicate and out-of-order events.',
+    ],
+    tags: [
+      'TypeScript',
+      'Node.js',
+      'Next.js',
+      'React',
+      'Kotlin',
+      'Swift',
+      'StoreKit',
+      'App Store Server Notifications',
+      'REST APIs',
+    ],
     id: 'work1',
   },
   {
     company: 'Kokatto',
-    title: 'Software Engineer',
+    roles: [
+      { title: 'Software Engineer II', start: 'Jul 2021', end: 'Dec 2025' },
+      { title: 'Software Engineer I', start: 'Feb 2019', end: 'Jun 2021' },
+    ],
     start: '2019',
     end: '2025',
     link: 'https://kokatto.com',
+    description:
+      'Backend and platform engineering for an omnichannel customer-messaging SaaS: channel integrations (WhatsApp, Telegram, LINE, Messenger, Instagram), a payment gateway layer over Stripe, Midtrans and Xendit, a ticketing system, an AI support chatbot, and CI/CD across every GitLab project.',
+    highlights: [
+      'Cut new-channel onboarding from about 2 weeks to 5 days by rebuilding the integrations on an adapter pattern with SQS FIFO queues.',
+      'Cut the time to add a payment provider from 5 days to 1.',
+      'Cut monthly bugs by 80% (15 to 3) by introducing Jest unit and integration tests.',
+    ],
+    tags: [
+      'TypeScript',
+      'Node.js',
+      'AWS Lambda',
+      'SQS',
+      'Jest',
+      'GitLab CI/CD',
+      'Xendit',
+      'LLM / Langflow',
+    ],
     id: 'work2',
   },
 ]

@@ -167,7 +167,7 @@ export default function Personal() {
                   rel="noopener noreferrer"
                 >
                   {project.name}
-                  <span className="absolute bottom-0.5 left-0 block h-[1px] w-full max-w-0 bg-zinc-900 dark:bg-zinc-50 transition-all duration-200 group-hover:max-w-full"></span>
+                  <span className="absolute bottom-0.5 left-0 block h-[1px] w-full max-w-0 bg-zinc-900 transition-all duration-200 group-hover:max-w-full dark:bg-zinc-50"></span>
                 </a>
                 <p className="text-base text-zinc-600 dark:text-zinc-400">
                   {project.description}
@@ -195,11 +195,8 @@ export default function Personal() {
         <h3 className="mb-5 text-lg font-medium">Work Experience</h3>
         <div className="flex flex-col space-y-2">
           {WORK_EXPERIENCE.map((job) => (
-            <a
+            <div
               className="relative overflow-hidden rounded-2xl bg-zinc-300/30 p-[1px] dark:bg-zinc-600/30"
-              href={job.link}
-              target="_blank"
-              rel="noopener noreferrer"
               key={job.id}
             >
               <Spotlight
@@ -207,21 +204,55 @@ export default function Personal() {
                 size={64}
               />
               <div className="relative h-full w-full rounded-[15px] bg-white p-4 dark:bg-zinc-950">
-                <div className="relative flex w-full flex-row justify-between">
-                  <div>
-                    <h4 className="font-normal dark:text-zinc-100">
-                      {job.title}
-                    </h4>
-                    <p className="text-zinc-500 dark:text-zinc-400">
-                      {job.company}
-                    </p>
-                  </div>
-                  <p className="text-zinc-600 dark:text-zinc-400">
-                    {job.start} - {job.end}
+                <div className="flex w-full flex-row items-baseline justify-between gap-4">
+                  <a
+                    className="group relative inline-block font-[450] text-zinc-900 dark:text-zinc-50"
+                    href={job.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {job.company}
+                    <span className="absolute bottom-0.5 left-0 block h-[1px] w-full max-w-0 bg-zinc-900 transition-all duration-200 group-hover:max-w-full dark:bg-zinc-50"></span>
+                  </a>
+                  <p className="shrink-0 text-sm text-zinc-500 dark:text-zinc-400">
+                    {job.start} – {job.end}
                   </p>
                 </div>
+                <ul className="mt-1 space-y-0.5">
+                  {job.roles.map((role) => (
+                    <li
+                      key={role.title}
+                      className="flex flex-row justify-between gap-4 text-zinc-600 dark:text-zinc-400"
+                    >
+                      <span>{role.title}</span>
+                      {job.roles.length > 1 && (
+                        <span className="shrink-0 text-sm text-zinc-500">
+                          {role.start} – {role.end}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3 text-zinc-600 dark:text-zinc-400">
+                  {job.description}
+                </p>
+                <ul className="mt-3 list-disc space-y-1 pl-5 text-zinc-600 marker:text-zinc-400 dark:text-zinc-400 dark:marker:text-zinc-600">
+                  {job.highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {job.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full bg-zinc-100 px-2 py-0.5 text-xs text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </a>
+            </div>
           ))}
         </div>
       </motion.section>
