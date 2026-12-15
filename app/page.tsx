@@ -141,9 +141,10 @@ export default function Personal() {
       >
         <div className="flex-1">
           <p className="text-zinc-600 dark:text-zinc-400">
-            My work sits at the intersection of backend engineering, cloud
-            infrastructure, and system architecture, helping teams move from
-            idea to reliable production systems.
+            I build AI products end to end, from the backend and cloud
+            infrastructure to the web and native mobile apps people use. Lately
+            that means agents with their own cloud computers, coding agents in
+            sandboxes, and voice agents that join live meetings.
           </p>
         </div>
       </motion.section>

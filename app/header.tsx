@@ -1,6 +1,7 @@
 'use client'
 import { TextEffect } from '@/components/ui/text-effect'
 import Link from 'next/link'
+import { SITE_TAGLINE } from '@/lib/constants'
 
 export function Header() {
   return (
@@ -16,7 +17,7 @@ export function Header() {
           className="text-zinc-600 dark:text-zinc-500"
           delay={0.5}
         >
-          Software Engineer
+          {SITE_TAGLINE}
         </TextEffect>
       </div>
     </header>
