@@ -109,6 +109,12 @@ const presetVariants: Record<
   },
 }
 
+// Word and char segments draw their text with ::before from data-text, so
+// the only real text node is the sr-only copy. Screen readers, scrapers,
+// search engines and copy-paste then see the text once, not twice.
+const GLYPH_CLASS_NAME =
+  'inline-block whitespace-pre before:content-[attr(data-text)]'
+
 const AnimationComponent: React.FC<{
   segment: string
   variants: Variants
@@ -123,22 +129,20 @@ const AnimationComponent: React.FC<{
     ) : per === 'word' ? (
       <motion.span
         aria-hidden="true"
+        data-text={segment}
         variants={variants}
-        className="inline-block whitespace-pre"
-      >
-        {segment}
-      </motion.span>
+        className={GLYPH_CLASS_NAME}
+      />
     ) : (
       <motion.span className="inline-block whitespace-pre">
         {segment.split('').map((char, charIndex) => (
           <motion.span
             key={`char-${charIndex}`}
             aria-hidden="true"
+            data-text={char}
             variants={variants}
-            className="inline-block whitespace-pre"
-          >
-            {char}
-          </motion.span>
+            className={GLYPH_CLASS_NAME}
+          />
         ))}
       </motion.span>
     )
