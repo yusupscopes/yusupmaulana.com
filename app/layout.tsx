@@ -4,7 +4,7 @@ import './globals.css'
 import { Header } from './header'
 import { Footer } from './footer'
 import { ThemeProvider } from 'next-themes'
-import { WEBSITE_URL } from '@/lib/constants'
+import { WEBSITE_URL, SITE_TITLE, SITE_DESCRIPTION } from '@/lib/constants'
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -15,15 +15,28 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(WEBSITE_URL),
   alternates: {
-    canonical: '/'
+    canonical: '/',
   },
   title: {
-    default: 'Yusup Maulana - Software Engineer',
-    template: '%s | Yusup Maulana'
+    default: SITE_TITLE,
+    template: '%s | Yusup Maulana',
   },
-  description:
-    'A personal portfolio website showcasing my journey and work as a software engineer.',
-};
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: 'website',
+    url: '/',
+    siteName: 'Yusup Maulana',
+    locale: 'en_US',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    creator: '@yusupscopes',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+}
 
 const geist = Geist({
   variable: '--font-geist',
