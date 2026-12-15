@@ -127,6 +127,25 @@ function MagneticSocialLink({
   )
 }
 
+function InlineLink({
+  href,
+  children,
+}: {
+  href: string
+  children: React.ReactNode
+}) {
+  return (
+    <a
+      className="text-zinc-900 underline decoration-zinc-300 underline-offset-2 transition-colors hover:decoration-zinc-900 dark:text-zinc-100 dark:decoration-zinc-600 dark:hover:decoration-zinc-100"
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {children}
+    </a>
+  )
+}
+
 export default function Personal() {
   return (
     <motion.main
@@ -136,15 +155,43 @@ export default function Personal() {
       animate="visible"
     >
       <motion.section
+        id="about"
+        aria-label="About"
         variants={VARIANTS_SECTION}
         transition={TRANSITION_SECTION}
       >
-        <div className="flex-1">
-          <p className="text-zinc-600 dark:text-zinc-400">
+        <div className="flex-1 space-y-4 text-zinc-600 dark:text-zinc-400">
+          <p>
             I build AI products end to end, from the backend and cloud
-            infrastructure to the web and native mobile apps people use. Lately
-            that means agents with their own cloud computers, coding agents in
-            sandboxes, and voice agents that join live meetings.
+            infrastructure to the web and native mobile apps people use. Since
+            2019 I&apos;ve shipped production systems where correctness matters:
+            messaging, payments and subscriptions.
+          </p>
+          <p>
+            Right now I&apos;m a software engineer at{' '}
+            <InlineLink href="https://kinlife.ai">kinlife.ai</InlineLink>, where
+            I own product engineering across the web dashboard, the native
+            Android and iOS apps, and the APIs behind them. On the side I build
+            AI agent apps:{' '}
+            <InlineLink href="https://github.com/yusupscopes/polka">
+              Polka
+            </InlineLink>{' '}
+            gives each agent its own cloud computer,{' '}
+            <InlineLink href="https://github.com/yusupscopes/vireshot">
+              Vireshot
+            </InlineLink>{' '}
+            writes Next.js apps in a sandbox, and{' '}
+            <InlineLink href="https://github.com/yusupscopes/AvaMeet">
+              AvaMeet
+            </InlineLink>{' '}
+            sends voice agents into live meetings.
+          </p>
+          <p>
+            Outside work I read a lot, and I post what I&apos;m reading on{' '}
+            <InlineLink href="https://www.instagram.com/yusupreads">
+              Instagram
+            </InlineLink>
+            .
           </p>
         </div>
       </motion.section>
