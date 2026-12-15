@@ -303,6 +303,22 @@ export default function Personal() {
             </div>
           ))}
         </div>
+        <a
+          className="group mt-5 inline-flex items-center gap-1 text-zinc-900 dark:text-zinc-100"
+          href="/resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span className="underline decoration-zinc-300 underline-offset-2 transition-colors group-hover:decoration-zinc-900 dark:decoration-zinc-600 dark:group-hover:decoration-zinc-100">
+            View full résumé
+          </span>
+          <span
+            aria-hidden="true"
+            className="transition-transform duration-200 group-hover:translate-x-0.5"
+          >
+            →
+          </span>
+        </a>
       </motion.section>
 
       {BLOG_POSTS.length > 0 && (

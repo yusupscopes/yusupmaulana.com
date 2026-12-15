@@ -71,8 +71,8 @@ export const PROJECTS: Project[] = [
 export const WORK_EXPERIENCE: WorkExperience[] = [
   {
     company: 'kinlife.ai',
-    roles: [{ title: 'Software Engineer', start: '2025', end: 'Present' }],
-    start: '2025',
+    roles: [{ title: 'Software Engineer', start: 'Dec 2025', end: 'Present' }],
+    start: 'Dec 2025',
     end: 'Present',
     link: 'https://kinlife.ai',
     description:
@@ -99,8 +99,8 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
       { title: 'Software Engineer II', start: 'Jul 2021', end: 'Dec 2025' },
       { title: 'Software Engineer I', start: 'Feb 2019', end: 'Jun 2021' },
     ],
-    start: '2019',
-    end: '2025',
+    start: 'Feb 2019',
+    end: 'Dec 2025',
     link: 'https://kokatto.com',
     description:
       'Backend and platform engineering for an omnichannel customer-messaging SaaS: channel integrations (WhatsApp, Telegram, LINE, Messenger, Instagram), a payment gateway layer over Stripe, Midtrans and Xendit, a ticketing system, an AI support chatbot, and CI/CD across every GitLab project.',
