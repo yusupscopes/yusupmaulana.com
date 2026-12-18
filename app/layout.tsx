@@ -46,6 +46,8 @@ const geist = Geist({
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
   subsets: ['latin'],
+  // Only blog code blocks use the mono face, so keep it off the critical path.
+  preload: false,
 })
 
 export default function RootLayout({
