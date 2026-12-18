@@ -65,14 +65,14 @@ export function Footer() {
   return (
     <footer className="mt-24 border-t border-zinc-100 px-0 py-4 dark:border-zinc-800">
       <div className="flex items-center justify-between">
-        <p className="text-xs text-zinc-500">
+        <p className="text-xs text-zinc-500 dark:text-zinc-400">
           © {new Date().getFullYear()} Yusup Maulana
         </p>
         <div className="text-xs text-zinc-400">
           <ThemeSwitch />
         </div>
       </div>
-      <p className="mt-2 text-xs text-zinc-400 dark:text-zinc-500">
+      <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
         Built with Next.js, Tailwind CSS and Motion. Set in Geist. Hosted on
         Cloudflare Workers.
       </p>

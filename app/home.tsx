@@ -200,7 +200,7 @@ export function Home() {
         variants={VARIANTS_SECTION}
         transition={TRANSITION_SECTION}
       >
-        <h3 className="mb-5 text-lg font-medium">Selected Projects</h3>
+        <h2 className="mb-5 text-lg font-medium">Selected Projects</h2>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           {PROJECTS.map((project) => (
             <div key={project.name} className="space-y-2">
@@ -240,7 +240,7 @@ export function Home() {
         variants={VARIANTS_SECTION}
         transition={TRANSITION_SECTION}
       >
-        <h3 className="mb-5 text-lg font-medium">Work Experience</h3>
+        <h2 className="mb-5 text-lg font-medium">Work Experience</h2>
         <div className="flex flex-col space-y-2">
           {WORK_EXPERIENCE.map((job) => (
             <div
@@ -274,7 +274,7 @@ export function Home() {
                     >
                       <span>{role.title}</span>
                       {job.roles.length > 1 && (
-                        <span className="shrink-0 text-sm text-zinc-500">
+                        <span className="shrink-0 text-sm text-zinc-500 dark:text-zinc-400">
                           {role.start} – {role.end}
                         </span>
                       )}
@@ -326,7 +326,7 @@ export function Home() {
           variants={VARIANTS_SECTION}
           transition={TRANSITION_SECTION}
         >
-          <h3 className="mb-3 text-lg font-medium">Blog</h3>
+          <h2 className="mb-3 text-lg font-medium">Blog</h2>
           <div className="flex flex-col space-y-0">
             <AnimatedBackground
               enableHover
@@ -345,9 +345,9 @@ export function Home() {
                   data-id={post.uid}
                 >
                   <div className="flex flex-col space-y-1">
-                    <h4 className="font-normal dark:text-zinc-100">
+                    <h3 className="font-normal dark:text-zinc-100">
                       {post.title}
-                    </h4>
+                    </h3>
                     <p className="text-zinc-500 dark:text-zinc-400">
                       {post.description}
                     </p>
@@ -363,7 +363,7 @@ export function Home() {
         variants={VARIANTS_SECTION}
         transition={TRANSITION_SECTION}
       >
-        <h3 className="mb-5 text-lg font-medium">Connect</h3>
+        <h2 className="mb-5 text-lg font-medium">Connect</h2>
         <p className="mb-5 text-zinc-600 dark:text-zinc-400">
           Feel free to contact me at{' '}
           <a className="underline dark:text-zinc-300" href={`mailto:${EMAIL}`}>
