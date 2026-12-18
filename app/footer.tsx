@@ -1,6 +1,5 @@
 'use client'
 import { AnimatedBackground } from '@/components/ui/animated-background'
-import { TextLoop } from '@/components/ui/text-loop'
 import { MonitorIcon, MoonIcon, SunIcon } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { useIsClient } from '@/hooks/use-is-client'
@@ -66,20 +65,17 @@ export function Footer() {
   return (
     <footer className="mt-24 border-t border-zinc-100 px-0 py-4 dark:border-zinc-800">
       <div className="flex items-center justify-between">
-        <a
-          href="https://github.com/yusupscopes"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <TextLoop className="text-xs text-zinc-500">
-            <span>© {new Date().getFullYear()} Yusup Maulana.</span>
-            <span>Built with Next.js & Motion-Primitives.</span>
-          </TextLoop>
-        </a>
+        <p className="text-xs text-zinc-500">
+          © {new Date().getFullYear()} Yusup Maulana
+        </p>
         <div className="text-xs text-zinc-400">
           <ThemeSwitch />
         </div>
       </div>
+      <p className="mt-2 text-xs text-zinc-400 dark:text-zinc-500">
+        Built with Next.js, Tailwind CSS and Motion. Set in Geist. Hosted on
+        Cloudflare Workers.
+      </p>
     </footer>
   )
 }
