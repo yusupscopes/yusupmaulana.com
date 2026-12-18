@@ -14,9 +14,6 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(WEBSITE_URL),
-  alternates: {
-    canonical: '/',
-  },
   title: {
     default: SITE_TITLE,
     template: '%s | Yusup Maulana',
