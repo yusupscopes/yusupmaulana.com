@@ -4,6 +4,9 @@
   "name": "yusupmaulana",
   "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // Off so esbuild doesn't inject __name() into functions that next-themes
+  // serializes into its inline theme script, where __name is undefined.
+  "keep_names": false,
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
